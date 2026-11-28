@@ -117,3 +117,46 @@ if (toolSection && toolSeeMore) {
         toolSeeMore.textContent = isOpen ? 'See Less' : 'See More'
     })
 }
+
+const revealGroups = [
+    { selector: 'main .po .c-icon, main .tool .c-icon', direction: 'up' },
+    { selector: 'main .post-track > .Card, main .post-page-grid > .Card', direction: 'up', stagger: 85 },
+    { selector: 'main .tool-section > .bdr', direction: 'up', stagger: 75 },
+    { selector: 'main .intro .image-logo', direction: 'left' },
+    { selector: 'main .intro .sublogo, main .intro .about-me', direction: 'right' },
+    { selector: 'footer .fot-bar', direction: 'up' }
+]
+
+const revealTargets = new Set()
+
+revealGroups.forEach(({ selector, direction, stagger = 0 }) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+        element.classList.add('scroll-reveal', `scroll-reveal-${direction}`)
+        if (stagger) element.style.setProperty('--reveal-delay', `${Math.min(index * stagger, 340)}ms`)
+        revealTargets.add(element)
+    })
+})
+
+const heroImage = document.querySelector('header .slowgan img')
+heroImage?.classList.add('hero-image-enter')
+document.querySelectorAll('header .slowgan .text > *').forEach((element, index) => {
+    element.classList.add('hero-copy-enter')
+    element.style.setProperty('--hero-delay', `${250 + index * 160}ms`)
+})
+
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+        })
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+
+    revealTargets.forEach((element) => revealObserver.observe(element))
+} else {
+    revealTargets.forEach((element) => element.classList.add('is-visible'))
+}
+
+document.documentElement.classList.add('motion-ready')
