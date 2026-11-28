@@ -119,9 +119,9 @@ if (toolSection && toolSeeMore) {
 }
 
 const revealGroups = [
-    { selector: 'main .po .c-icon, main .tool .c-icon', direction: 'up' },
-    { selector: 'main .post-track > .Card, main .post-page-grid > .Card', direction: 'up', stagger: 85 },
-    { selector: 'main .tool-section > .bdr', direction: 'up', stagger: 75 },
+    { selector: 'main .po .icon, main .tool .icon', direction: 'up' },
+    { selector: 'main .post-track > .Card, main .post-page-grid > .Card', direction: 'scale', stagger: 120 },
+    { selector: 'main .tool-section > .bdr', direction: 'scale', stagger: 105 },
     { selector: 'main .intro .image-logo', direction: 'left' },
     { selector: 'main .intro .sublogo, main .intro .about-me', direction: 'right' },
     { selector: 'footer .fot-bar', direction: 'up' }
@@ -139,6 +139,8 @@ revealGroups.forEach(({ selector, direction, stagger = 0 }) => {
 
 const heroImage = document.querySelector('header .slowgan img')
 heroImage?.classList.add('hero-image-enter')
+document.querySelector('header .logo')?.classList.add('header-enter-left')
+document.querySelector('header .headt > ul')?.classList.add('header-enter-right')
 document.querySelectorAll('header .slowgan .text > *').forEach((element, index) => {
     element.classList.add('hero-copy-enter')
     element.style.setProperty('--hero-delay', `${250 + index * 160}ms`)

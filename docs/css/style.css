@@ -1,46 +1,55 @@
 @font-face {
     font-family: 'Lexend';
     src: url(../font/Lexend/Lexend-VariableFont_wght.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'ldtihn';
     src: url(../font/Lexend/static/Lexend-Light.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'ledger';
     src: url(../font/Ledger/Ledger-Regular.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'bitter';
     src: url(../font/Bitter/Bitter-VariableFont_wght.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'Barlow';
     src: url(../font/Barlow/Barlow-Light.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'AnonymousPro';
     src: url(../font/AnonymousPro/AnonymousPro-Regular.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'Intelonemono';
     src: url(../font/IntelOneMono/IntelOneMono-VariableFont_wght.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'worksans';
     src: url(../font/Work_Sans/WorkSans-VariableFont_wght.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: 'aronesans';
     src: url(../font/AR_One_Sans/AROneSans-VariableFont_ARRR\,wght.ttf);
+    font-display: block;
 }
 
 * {
