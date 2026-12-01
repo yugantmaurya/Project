@@ -294,6 +294,10 @@ header .logo {
         display: none;
     }
 
+    main .tool.service-page .tool-section .bdr:nth-child(n+4) {
+        display: flex;
+    }
+
     main .tool .tool-section .bdr.active {
         width: min(631px, calc(100vw - 40px));
     }

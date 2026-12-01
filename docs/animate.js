@@ -132,6 +132,7 @@ const revealGroups = [
     { selector: 'main .po .icon, main .tool .icon', direction: 'up' },
     { selector: 'main .post-track > .Card, main .post-page-grid > .Card', direction: 'scale', stagger: 120 },
     { selector: 'main .tool-section > .bdr', direction: 'scale', stagger: 105 },
+    { selector: 'main .tool-section > .bdr .tool-info', direction: 'tool-icon', stagger: 130 },
     { selector: 'main .intro .image-logo', direction: 'left' },
     { selector: 'main .intro .sublogo, main .intro .about-me', direction: 'right' },
     { selector: 'footer .fot-bar', direction: 'up' }
